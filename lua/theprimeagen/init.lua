@@ -49,10 +49,12 @@ autocmd({"BufWritePre"}, {
 autocmd('BufEnter', {
     group = ThePrimeagenGroup,
     callback = function()
+        local scheme, name = "rose-pine-moon", "rose-pine" -- every rose-pine variant sets colors_name to "rose-pine"
         if vim.bo.filetype == "zig" then
-            pcall(vim.cmd.colorscheme, "tokyonight-night")
-        else
-            pcall(vim.cmd.colorscheme, "rose-pine-moon")
+            scheme, name = "tokyonight-night", "tokyonight-night"
+        end
+        if vim.g.colors_name ~= name then
+            pcall(vim.cmd.colorscheme, scheme)
         end
     end
 })
